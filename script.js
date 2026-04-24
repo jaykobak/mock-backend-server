@@ -33,3 +33,6 @@ mockLogin("jacob@test.com", "password123")
     .catch((error) => {
         console.log(error)
     })
+    .finally(() => {
+        console.log("Authentication process complete.")
+    })
