@@ -28,7 +28,7 @@ mockLogin("jacob@test.com", "password123")
         return userObj.role
     })
     .then((userRole) => {
-        
+        console.log(`Welcome to the dashboard. Your access level is ${userRole}`)
     })
     .catch((error) => {
         console.log(error)
