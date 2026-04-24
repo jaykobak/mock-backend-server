@@ -9,7 +9,13 @@ function mockLogin(emailAttempt, passwordAttempt) {
             console.log("checking if user exists in database...")
 
             for (let user = 0; user < fakeDatabase.length; user++) {
-                // code here
+                if (emailAttempt == fakeDatabase[user].email && passwordAttempt == fakeDatabase[user].password) {
+                    resolve(fakeDatabase[user])
+                }
+
+                else {
+                    reject("Error: Invalid email or password.")
+                }
             }
         }, 2000)
     })
@@ -17,4 +23,10 @@ function mockLogin(emailAttempt, passwordAttempt) {
     return loginUserPromise;
 }
 
-mockLogin()
+mockLogin("jacob@test.com", "password123")
+    .then((userObj) => {
+        console.log(userObj)
+    })
+    .catch((error) => {
+        console.log(error)
+    })
