@@ -25,7 +25,10 @@ function mockLogin(emailAttempt, passwordAttempt) {
 
 mockLogin("jacob@test.com", "password123")
     .then((userObj) => {
-        console.log(userObj)
+        return userObj.role
+    })
+    .then((userRole) => {
+        
     })
     .catch((error) => {
         console.log(error)
