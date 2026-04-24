@@ -8,14 +8,13 @@ function mockLogin(emailAttempt, passwordAttempt) {
         setTimeout(() => {
             console.log("checking if user exists in database...")
 
-            for (let user = 0; user < fakeDatabase.length; user++) {
-                if (emailAttempt == fakeDatabase[user].email && passwordAttempt == fakeDatabase[user].password) {
-                    resolve(fakeDatabase[user])
-                }
+            const userFound = fakeDatabase.find(user => emailAttempt == user.email && passwordAttempt == user.password)
+            if (userFound) {
+                resolve(userFound)
+            }
 
-                else {
-                    reject("Error: Invalid email or password.")
-                }
+            else {
+                reject("Error: Invalid email or password")
             }
         }, 2000)
     })
