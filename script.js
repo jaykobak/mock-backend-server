@@ -4,9 +4,13 @@ const fakeDatabase = [
 ];
 
 function mockLogin(emailAttempt, passwordAttempt) {
-    const userPromise = new Promise((resolve, reject) => {
-        console.log("Do this")
+    const loginUserPromise = new Promise((resolve, reject) => {
+        setTimeout(() => {
+            console.log("checking if user exists in database...")
+        }, 2000)
     })
+
+    return loginUserPromise;
 }
 
 mockLogin()
